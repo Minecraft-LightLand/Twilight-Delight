@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-21T13:04:46.865943	Registrate Provider for twilightdelight [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), Blockstates, Item models, Lang (en_us/en_ud)]
+// 1.20.1	2026-12-09T13:58:13.536969	Registrate Provider for twilightdelight [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), Blockstates, Item models, Lang (en_us/en_ud)]
 6204d35322eb11bfd2b898b2f2a32323ad5474a4 assets/twilightdelight/blockstates/aurora_cake.json
 610bfe7245bd60d8b5ad5952ddaa36dc92c5d633 assets/twilightdelight/blockstates/aurora_candle_cake.json
 953f0013b56ee11d9c636b94fc62928de2cd0809 assets/twilightdelight/blockstates/aurora_pie.json
@@ -473,7 +473,7 @@ bedca6a6735c9819afe3a87b409b5ac9e6137549 assets/twilightdelight/models/item/yeti
 24ac94d4d58a3627bd45b9c08dad5bbf98cc5e85 data/diet/tags/items/fruits.json
 4e12198795c555ab2d2ff82870883f367dbb7b6e data/diet/tags/items/grains.json
 b40fd2de3a7bab2f8ddb89a7d9de5987ce331036 data/diet/tags/items/proteins.json
-797a0a3abf64e17719179d3f2ab2172c4e80dd2a data/diet/tags/items/sugars.json
+b81a567d945084a1a94e374ddf882b981ffded40 data/diet/tags/items/sugars.json
 76a77b36e7fe56c84bcb808595e2667b48d47c6d data/diet/tags/items/vegetables.json
 ed112369ce7a17629048f84177e4cf85ab00797f data/farmersdelight/tags/blocks/cabinets.json
 ed112369ce7a17629048f84177e4cf85ab00797f data/farmersdelight/tags/blocks/cabinets/wooden.json
@@ -489,8 +489,8 @@ ed112369ce7a17629048f84177e4cf85ab00797f data/farmersdelight/tags/items/cabinets
 ed112369ce7a17629048f84177e4cf85ab00797f data/farmersdelight/tags/items/cabinets/wooden.json
 0d279561ed96875599694e47164967042223da5c data/farmersdelight/tags/items/mushroom_colonies.json
 bd666cfb6243bbc30f76a1e138136f63ee378d2a data/farmersdelight/tags/items/pies.json
-008f4362eb1ce94580939c3a14ae4ec6af6e9655 data/farmersdelight/tags/items/snacks.json
-5e51f296f6da23a1b9d0ab4e71ec15637565df33 data/farmersdelight/tags/items/sweets.json
+b12cd5831e904203207c32b4c67fb2dd60c6db54 data/farmersdelight/tags/items/snacks.json
+17964cc9e293f2fd291012c43b1e88e600253106 data/farmersdelight/tags/items/sweets.json
 e88aea046a9a442b2204844a4e288167d7ac7505 data/farmersdelight/tags/items/tools/knives.json
 43b5b1389f457fe487b4e9dd2ac100b17f400b91 data/forge/tags/blocks/storage_blocks.json
 49a6ce7d86ba1c88a1961c2db7a6ae9fd9dc8e69 data/forge/tags/items/insect.json

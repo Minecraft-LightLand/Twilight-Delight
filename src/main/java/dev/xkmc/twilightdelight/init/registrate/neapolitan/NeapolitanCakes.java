@@ -58,8 +58,11 @@ public enum NeapolitanCakes {
 		var food = TDItems.simpleFood(DelightFoodType.NONE, 1, 0.1f, List.of(effects));
 		var props = BlockBehaviour.Properties.of().mapColor(color).forceSolidOn().strength(0.5F)
 				.sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY).lightLevel(s -> light);
-		item = TwilightDelight.REGISTRATE.item(base + "_cake_slice", p -> new TDFoodItem(p.food(food)))
-				.tag(TagRef.SWEETS, TagRef.SNACKS, TagRef.SUGARS).defaultModel().defaultLang().register();
+		// none of these entries exist without Neapolitan, so their tag entries must be written
+		// with "required": false — the tag files ship regardless, and a required entry naming
+		// a missing registry key makes the whole tag fail to load
+		item = TDItems.optionalTags(TwilightDelight.REGISTRATE.item(base + "_cake_slice", p -> new TDFoodItem(p.food(food))),
+				TagRef.SWEETS, TagRef.SNACKS, TagRef.SUGARS).defaultModel().defaultLang().register();
 		block = TwilightDelight.REGISTRATE.block(base + "_cake", p -> new TDCakeBlock(food, props, this))
 				.blockstate(this::genCakeModels).loot((pvd, block) -> pvd.dropOther(block, item.get()))
 				.item().properties(p->p.stacksTo(1)).model((ctx, pvd) -> pvd.generated(ctx)).build().register();

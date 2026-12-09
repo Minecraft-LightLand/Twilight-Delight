@@ -1,3 +1,6 @@
+2.2.10
+- fix broken tags
+
 2.2.9
 - 15 food item related to yeti and ice queen
 - fix patchouli book

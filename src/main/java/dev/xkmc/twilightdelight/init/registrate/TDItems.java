@@ -2,6 +2,7 @@ package dev.xkmc.twilightdelight.init.registrate;
 
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.DataGenContext;
+import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
@@ -150,6 +151,35 @@ public class TDItems {
 				p -> r.create(p.rarity(r.getRarity())),
 				() -> simpleFood(r, nutrition, saturation, effects))
 				.model(r::model).tag(tags).register();
+	}
+
+	/**
+	 * Same as {@link #simpleFood}, but every tag entry it generates is written with
+	 * {@code "required": false}. For food that only exists when an optional mod is loaded:
+	 * the tag files are still shipped, and a required entry naming a missing registry key
+	 * makes the whole tag fail to load.
+	 */
+	@SafeVarargs
+	public static ItemEntry<Item> optionalFood(IFoodType r, String name, int nutrition, float saturation, List<EffectSupplier> effects, TagKey<Item>... tags) {
+		var builder = food(name.toLowerCase(Locale.ROOT),
+				p -> r.create(p.rarity(r.getRarity())),
+				() -> simpleFood(r, nutrition, saturation, effects))
+				.model(r::model);
+		return optionalTags(builder, tags).register();
+	}
+
+	/**
+	 * Writes {@code "required": false} tag entries for an entry that only exists when an
+	 * optional mod is loaded. The NeoForge Registrate exposes this as {@code asOptional()};
+	 * the Forge 1.20 Registrate has no equivalent, so emit the optional entries directly.
+	 */
+	@SafeVarargs
+	public static <T extends Item> ItemBuilder<T, L2Registrate> optionalTags(ItemBuilder<T, L2Registrate> builder, TagKey<Item>... tags) {
+		return builder.setData(ProviderType.ITEM_TAGS, (ctx, pvd) -> {
+			for (TagKey<Item> tag : tags) {
+				pvd.addTag(tag).addOptional(ctx.getId());
+			}
+		});
 	}
 
 	public static FoodProperties simpleFood(IFoodType r, int nutrition, float saturation, List<EffectSupplier> effects) {
